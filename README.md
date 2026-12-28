@@ -2,10 +2,10 @@
 
 # Ustaad AI · استاد اے آئی
 
-**Voice-guided learning for children and live classrooms for teachers and students**
+**Learning in Urdu, Sindhi and English**
 
-**National runner-up · Alibaba hackathon, Pakistan**  
-One of 100 projects selected from 8,000 ideas
+**ALIBABA HACKATHON · NATIONAL FINALIST**  
+One of 100 projects selected from 16,000 ideas
 
 [Learning experience](#learning-experience) · [Hackathon journey](#hackathon-journey) · [Local setup](#local-setup) · [Code guide](#code-guide)
 
@@ -13,9 +13,11 @@ One of 100 projects selected from 8,000 ideas
 
 ## Why Ustaad AI?
 
-How can a child who is still learning to read use a learning app independently? Ustaad AI starts with spoken instructions in Urdu. Chulbuli, a parrot guide, introduces each activity so children can listen, try an answer and return to their progress later.
+I proposed Ustaad AI to help children who are still learning to read. They can speak to an Urdu assistant, practice letters and math, and choose what happens next in a story. In live classes, students can ask questions and review AI-generated notes from lecture transcripts.
 
-For older learners, Ustaad AI brings courses, live video classes and AI-assisted questions into one place. A separate notes API turns lecture transcripts into study material.
+### Meet Chulbuli
+
+Chulbuli, the parrot guide, gives spoken instructions in Urdu and English. Children can listen before each activity, earn stars and pick up where they left off.
 
 ## Learning experience
 
@@ -50,8 +52,8 @@ As a computer science student at Sukkur IBA University, I wanted to make educati
 | --- | --- |
 | 01 · Idea selection | I proposed voice-guided learning as a way for children to get started before they could read instructions independently. The idea advanced to the online evaluation. |
 | 02 · Online evaluation | I turned the proposal into a working prototype. The judges’ feedback was encouraging, and we qualified for the regional pitch. |
-| 03 · Karachi | I pitched in person at the [National Aerospace Science and Technology Park (NASTP)](https://nastp.gov.pk/). We earned a place in the national final among **100 projects selected from 8,000 ideas**. |
-| 04 · Islamabad | I delivered the final pitch at the **Pak-China Friendship Centre**, where we finished as **national runners-up**. |
+| 03 · Karachi | I pitched in person at the [National Aerospace Science and Technology Park (NASTP)](https://nastp.gov.pk/). We earned a place in the national final among **100 projects selected from 16,000 ideas**. |
+| 04 · Islamabad | I delivered the final pitch at the [Pakistan-China Friendship Center in Islamabad](https://www.google.com/maps/search/?api=1&query=Pakistan-China+Friendship+Center+Islamabad), where we finished as **national runners-up**. |
 
 ## Local setup
 
