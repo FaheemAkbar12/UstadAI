@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# Ustaad AI · استاد اے آئی
 
-First, run the development server:
+**Voice-guided learning for children and live classrooms for teachers and students**
+
+**National runner-up · Alibaba hackathon, Pakistan**  
+One of 100 projects selected from 8,000 ideas
+
+[Learning experience](#learning-experience) · [Hackathon journey](#hackathon-journey) · [Local setup](#local-setup) · [Code guide](#code-guide)
+
+</div>
+
+## Why Ustaad AI?
+
+How can a child who is still learning to read use a learning app independently? Ustaad AI starts with spoken instructions in Urdu. Chulbuli, a parrot guide, introduces each activity so children can listen, try an answer and return to their progress later.
+
+For older learners, Ustaad AI brings courses, live video classes and AI-assisted questions into one place. A separate notes API turns lecture transcripts into study material.
+
+## Learning experience
+
+### Kids · Start without an account
+
+Open **[/kids](src/app/kids/page.tsx)** and choose a name. Chulbuli guides learners through a four-stage game with Urdu and English narration.
+
+| Stage | Activity | What children practice |
+| --- | --- | --- |
+| 01 | English letters | Recognizing letters with spoken guidance |
+| 02 | Math challenges | Solving arithmetic problems |
+| 03 | Urdu letters | Recognizing Urdu characters |
+| 04 | Word matching | Connecting matching words |
+
+Children earn stars as they progress. The game saves completed activities and the current stage in browser storage, so learners can resume on the same device and browser. Clearing site data removes that progress.
+
+Two additional experiences let children explore beyond the game. In [interactive Urdu stories](src/app/kids/stories/page.tsx), readers choose what happens next. In [kids’ chat](src/app/kids/chat/page.tsx), they can ask questions in Urdu.
+
+### Classroom · Teach, join and review
+
+- **Teachers** create and manage courses and start live video sessions.
+- **Students** browse courses, enroll, join active classes and ask the AI assistant questions.
+- **Developers** can send a transcript to [the notes endpoint](src/app/api/notes/route.ts) to generate structured study notes. It accepts text as input and can organize it with rules when AI generation is unavailable.
+
+## Hackathon journey
+
+<img src="https://raw.githubusercontent.com/FaheemAkbar12/FaheemAkbar12/main/assets/journey.svg" width="100%" alt="Faheem Akbar’s journey from Lansdowne Bridge in Sukkur, past Mazar-e-Quaid in Karachi, to Faisal Mosque in Islamabad">
+
+As a computer science student at Sukkur IBA University, I wanted to make educational software easier to use for children who speak Urdu at home. I proposed the idea, built the prototype and presented our work to the judges.
+
+| Round | Milestone |
+| --- | --- |
+| 01 · Idea selection | I proposed voice-guided learning as a way for children to get started before they could read instructions independently. The idea advanced to the online evaluation. |
+| 02 · Online evaluation | I turned the proposal into a working prototype. The judges’ feedback was encouraging, and we qualified for the regional pitch. |
+| 03 · Karachi | I pitched in person at the [National Aerospace Science and Technology Park (NASTP)](https://nastp.gov.pk/). We earned a place in the national final among **100 projects selected from 8,000 ideas**. |
+| 04 · Islamabad | I delivered the final pitch at the **Pak-China Friendship Centre**, where we finished as **national runners-up**. |
+
+## Local setup
+
+Use Node.js 22 LTS and npm. For the classroom experience, you’ll also need MongoDB and a Daily account.
+
+```bash
+git clone https://github.com/FaheemAkbar12/UstadAI.git
+cd UstadAI
+npm install
+```
+
+Create `.env.local` in the repository root. Replace the example values with your own configuration and leave unused provider keys blank. Keep credentials out of version control.
+
+```dotenv
+MONGODB_URI=mongodb://127.0.0.1:27017/ustaad_ai
+JWT_SECRET=replace_with_a_long_random_secret
+DAILY_API_KEY=
+GEMINI_API_KEY=
+OPENAI_API_KEY=
+```
+
+| Configuration | Used for |
+| --- | --- |
+| `MONGODB_URI`, `JWT_SECRET` | Account data, courses and signed sessions |
+| `DAILY_API_KEY` | Creating live video rooms |
+| `GEMINI_API_KEY` | Kids’ AI chat and general Q&A |
+| `OPENAI_API_KEY` | General Q&A fallback and AI-generated notes |
+| `OPENAI_MODEL` | Optional OpenAI model override |
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Start with [Kids](http://localhost:3000/kids) to explore the game. For a classroom walkthrough, [sign up](http://localhost:3000/signup) as a teacher, create a course and start a session. Use a separate browser profile for the student account. Allow microphone and camera access for video.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Voice playback depends on the browser and installed voices. For Urdu narration, use a device with an Urdu speech voice available.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run `npm run lint` for linting. Use `npm run build` followed by `npm start` to run a production build locally.
 
-## Learn More
+## Code guide
 
-To learn more about Next.js, take a look at the following resources:
+| Area | Implementation |
+| --- | --- |
+| Interface | Next.js App Router, React, TypeScript, Tailwind CSS and Framer Motion |
+| Kids’ learning | [Stage activities](src/app/kids/game/%5Bstage%5D/page.tsx), [narration](src/lib/kids/narration.ts) and [local progress](src/lib/kids/gameProgress.ts) |
+| Courses | [Teacher dashboard](src/app/teacher/page.tsx) and [student dashboard](src/app/student/page.tsx) |
+| Video | [Daily integration](src/lib/daily.ts) and [live classroom](src/app/classroom/%5Bid%5D/page.tsx) |
+| AI | [General Q&A](src/app/api/chat/route.ts), [kids’ chat](src/app/api/kids/chat/route.ts) and [transcript processing](src/app/api/notes/route.ts) |
+| Data and authentication | [MongoDB and Mongoose](src/lib/mongodb.ts), [JWT sessions](src/lib/jwt.ts) and [login](src/app/api/auth/login/route.ts) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Project and pitch** · [Faheem Akbar](https://github.com/FaheemAkbar12) · [Portfolio](https://faheemakbar.me/projects.html#ustaad-ai)
