@@ -17,7 +17,13 @@ I proposed Ustaad AI to help children who are still learning to read. They can s
 
 ### Meet Chulbuli
 
+<a href="https://faheemakbar.me/#ask-chulbuli"><img align="right" width="115" src="https://raw.githubusercontent.com/FaheemAkbar12/FaheemAkbar12/main/assets/chulbuli.svg" alt="Chulbuli waving. Ask about Faheem’s work."></a>
+
 Chulbuli, the parrot guide, gives spoken instructions in Urdu and English. Children can listen before each activity, earn stars and pick up where they left off.
+
+[Ask Chulbuli about my work ↗](https://faheemakbar.me/#ask-chulbuli)
+
+<br clear="right">
 
 ## Learning experience
 
