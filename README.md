@@ -118,7 +118,7 @@ Run `npm run lint` for linting. Use `npm run build` followed by `npm start` to r
 - Check that your selected input devices are available.
 - Verify your Daily API configuration.
 
-### Urdu voice narration is unavailable
+### Urdu voice narration is unavailable.
 - Check whether your device supports Urdu text-to-speech.
 - Install an Urdu voice if available and restart your browser.
 ## Code guide
