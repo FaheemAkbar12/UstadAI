@@ -29,7 +29,11 @@ Chulbuli, the parrot guide, gives spoken instructions in Urdu and English. Child
 
 ### Kids · Start without an account
 
-Open **[/kids](src/app/kids/page.tsx)** and choose a name. Chulbuli guides learners through a four-stage game with Urdu and English narration.
+Follow the [local setup](#local-setup) instructions first. With the development server running, open [Kids on localhost](http://localhost:3000/kids) and enter a name. The game opens at `/kids/game`.
+
+[View the Kids entry screen source](src/app/kids/page.tsx)
+
+Chulbuli guides learners through a four-stage game with Urdu and English narration.
 
 | Stage | Activity | What children practice |
 | --- | --- | --- |
