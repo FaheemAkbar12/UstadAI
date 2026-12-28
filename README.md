@@ -102,7 +102,25 @@ Open [localhost:3000](http://localhost:3000). Start with [Kids](http://localhost
 Voice playback depends on the browser and installed voices. For Urdu narration, use a device with an Urdu speech voice available.
 
 Run `npm run lint` for linting. Use `npm run build` followed by `npm start` to run a production build locally.
+## 🔧 Troubleshooting
 
+### MongoDB connection failed
+- Verify that MONGODB_URI is configured correctly in `.env.local`.
+- Ensure your MongoDB service is running.
+
+### AI assistant is not responding
+- Check your Gemini or OpenAI API credentials.
+- Verify your API usage limits and internet connection.
+- Restart the development server after updating environment variables.
+
+### Camera or microphone not working
+- Allow camera and microphone permissions in your browser.
+- Check that your selected input devices are available.
+- Verify your Daily API configuration.
+
+### Urdu voice narration is unavailable
+- Check whether your device supports Urdu text-to-speech.
+- Install an Urdu voice if available and restart your browser.
 ## Code guide
 
 | Area | Implementation |
